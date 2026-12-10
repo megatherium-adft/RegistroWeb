@@ -4,14 +4,22 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
 
 /* ===================== PROTECCIÓN ===================== */
-['contextmenu','dragstart','copy','cut','selectstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+/* Todo bloqueado, salvo los datos de contacto (.cbox en Contacto y .sel en el menú): ahí se puede seleccionar, copiar y usar clic derecho */
+const okSel=n=>{ const el=n&&(n.nodeType===1?n:n.parentElement); return !!(el&&el.closest&&el.closest('.cbox,.sel')); };
+['contextmenu','dragstart','copy','cut','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{ if(ev==='cut'||ev==='dragstart'||!okSel(e.target)) e.preventDefault(); }));
+/* en los datos de contacto: se puede arrastrar para seleccionar sin que el enlace se abra */
+$$('.cbox a').forEach(a=>{ a.draggable=false; a.addEventListener('click',e=>{ const s=getSelection(); if(s&&!s.isCollapsed&&a.contains(s.anchorNode)) e.preventDefault(); }); });
 document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey) && ['s','p','u','c','x','a'].includes(e.key.toLowerCase())) e.preventDefault();
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey) && ['s','p','u','c','x','a'].includes(k)){
+    if(k==='c'||k==='a'){ const s=getSelection(); if(okSel(e.target)||(s&&s.rangeCount&&okSel(s.anchorNode)&&okSel(s.focusNode))) return; }
+    e.preventDefault();
+  }
 });
 
 /* ===================== i18n ===================== */
 const I18N = {
-es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",nav_serv:"Servicios",nav_contact:"Contacto",menu:"Menú",close:"Cerrar",
+es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",nav_serv:"Servicios",nav_contact:"Contacto",cta_date:"Consultar fechas",menu:"Menú",close:"Cerrar",
  alb_loc:"Locación",alb_date:"Fecha",alb_couple:"Nombre de la pareja",idx_quote:"<i>Historias</i> que tuvimos<br>el <i>privilegio</i> de <i>capturar</i> e<br><i>interpretar</i>.",alb_back:"Todos los álbumes",alb_next:"Siguiente álbum",photo:"Foto",
  tagline:"Momentos interpretados<br>por <i>artistas</i>.",explore:"Explora nuestro trabajo.",
  h1a:"Registrar es observar, elegir y guardar.<br>Lo hacemos entre artistas que se complementan, cada uno con su mirada, para interpretar un día especial con atención y cuidado.",h1b:"Para que quede como una pieza <i>atemporal</i>.",
@@ -28,7 +36,7 @@ es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",
  c_p1:"Queremos conocer su historia, saber qué están planeando y conversar sobre cómo podemos acompañarlos. Estaremos encantados de responderles.",
  c_p2:"Si lo prefieren, también podemos coordinar una videollamada para conocernos, resolver sus dudas y conversar con más calma sobre su celebración.",
  copy:"Copiar",copied:"Correo copiado",copyfail:"registro.album.pe@gmail.com",lbclose:"Cerrar",lbprev:"Anterior",lbnext:"Siguiente",ph:"Slideshow · placeholder"},
-en:{nav_home:"Home",nav_alb:"Albums",nav_video:"Video",nav_about:"About",nav_serv:"Services",nav_contact:"Contact",menu:"Menu",close:"Close",
+en:{nav_home:"Home",nav_alb:"Albums",nav_video:"Video",nav_about:"About",nav_serv:"Services",nav_contact:"Contact",cta_date:"Check dates",menu:"Menu",close:"Close",
  alb_loc:"Location",alb_date:"Date",alb_couple:"Couple’s name",idx_quote:"<i>Stories</i> we had the<br><i>privilege</i> of <i>capturing</i> and<br><i>interpreting</i>.",alb_back:"All albums",alb_next:"Next album",photo:"Photo",
  tagline:"Moments interpreted<br>by <i>artists</i>.",explore:"Explore our work.",
  h1a:"To register is to observe, choose and keep.<br>We do it as artists who complement each other, each with their own eye, to interpret a special day with attention and care.",h1b:"So it remains as a <i>timeless</i> piece.",
