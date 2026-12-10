@@ -876,7 +876,9 @@ body{font-synthesis:none}
 .lang{font-size:clamp(16px,1.2vw,22px);letter-spacing:.03em;line-height:1.2;padding:3px 11px 4px}
 .lang span{opacity:.62}
 .lang span.on{opacity:1}
-.brand-sm{display:block;width:clamp(86px,6.6vw,132px);line-height:0;font-size:0}
+/* Logo de la esquina: SOLO celular (≤860px). En escritorio no existe. */
+.brand-sm{display:none}
+@media (max-width:860px){.brand-sm{display:block;width:88px;line-height:0;font-size:0}}
 .brand-sm img{display:block;width:100%;height:auto}
 .nav-cta,.drawer-cta,.alb-foot .alb-cta{font-family:var(--display);font-style:italic;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}
 .nav-cta{margin-left:clamp(16px,2vw,40px);font-size:clamp(18px,1.4vw,26px);padding:6px 0;transition:opacity .2s ease}
@@ -913,7 +915,6 @@ body:has(.page[data-page="contacto"]:not([hidden])) .nav-cta{visibility:hidden}
 .alb-head .alb-loc{font-size:clamp(11px,.82vw,15px)}
 .cl{font-size:clamp(11px,.82vw,15px)}
 
-@media (min-width:861px){.nav{padding-left:max(64px,var(--gutter))}}
 @media (min-width:1041px){.drawer-cta{display:none}}
 .alb-foot .alb-cta{text-decoration:none}
 .alb-foot .alb-cta span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
