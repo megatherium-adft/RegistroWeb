@@ -25,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400&family=DM+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
 
 <header class="nav" id="nav">
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menú"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
-  <a class="brand-sm" href="#home" aria-label="Registro">registro</a>
+  <a class="brand-sm" href="#home" aria-label="Registro"><img src="assets/logo/registro-sin-circulo.png?v=2" alt="" draggable="false" decoding="async"></a>
   <nav class="nav-group" aria-label="Principal">
     <a class="nl" href="#home" data-route="home" data-i18n="nav_home">Inicio</a>
     <a class="nl" href="#albumes" data-route="albumes" data-i18n="nav_alb">Álbumes</a>
@@ -51,6 +51,7 @@
       <a class="nl" href="#contacto" data-route="contacto" data-i18n="nav_contact">Contacto</a>
     </nav>
     <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es" class="on">ES</span><span data-l="en">EN</span></button>
+    <a class="nav-cta" href="#contacto"><span data-i18n="cta_date">Consultar fechas</span><span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -65,9 +66,10 @@
     <a href="#servicios" data-route="servicios" data-i18n="nav_serv">Servicios</a>
     <a href="#contacto" data-route="contacto" data-i18n="nav_contact">Contacto</a>
   </nav>
+  <a class="drawer-cta" href="#contacto"><span data-i18n="cta_date">Consultar fechas</span><span class="arr" aria-hidden="true">→</span></a>
   <div class="drawer-foot">
     <a href="https://instagram.com/registro.album" target="_blank" rel="noopener noreferrer">@registro.album</a>
-    <a href="mailto:registro.album.pe@gmail.com">registro.album.pe@gmail.com</a>
+    <a class="sel" href="mailto:registro.album.pe@gmail.com">registro.album.pe@gmail.com</a>
   </div>
 </aside>
 
@@ -140,6 +142,7 @@
     <div class="grid" id="grid"></div>
     <nav class="alb-foot" aria-label="Álbumes">
       <a href="#albumes"><span class="arr" aria-hidden="true">←</span><span data-i18n="alb_back">Todos los álbumes</span></a>
+      <a class="alb-cta" href="#contacto"><span data-i18n="cta_date">Consultar fechas</span><span class="arr" aria-hidden="true">→</span></a>
       <a href="#albumes" id="albNext"><span data-i18n="alb_next">Siguiente álbum</span><span class="arr" aria-hidden="true">→</span></a>
     </nav>
   </section>
