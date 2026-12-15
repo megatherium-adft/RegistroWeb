@@ -30,7 +30,7 @@ es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",
  about2_a:"Cada imagen es una pieza preciada, elegida y editada con <i>sensibilidad</i>. Fotografías para vivirlas hoy. Imágenes para volver a ellas después.",about2_b:"Hecho por <i>personas</i>. Hecho por <i>artistas</i>.",
  next_serv:"Siguiente · Servicios",next_home:"Volver al inicio",
  serv_h:"Servicios",
- serv_p:"<p>Nuestros <u>Fotogramas</u> (o <i>experiencias fotográficas</i>) comienzan <span class='nb'>desde S/&nbsp;5,500.</span></p><p>Lo que se construye aquí es algo que va a existir mucho <i>después</i> de la fiesta. Fotografías que los transportan otra vez a la luz de esa tarde, a la risa, al abrazo.</p><p>Por eso cada propuesta se arma a medida, a partir de una <i>conversación</i> sobre cómo imaginan su boda y qué les gustaría tener entre las manos cuando pase el <i>tiempo</i>. Si esto se parece a lo que buscan, escríbannos. Lo demás lo vamos armando <a class='jl' href='#contacto'>juntos</a>.</p>",
+ serv_p:"<p>Nuestros <u>Fotogramas</u> (o <i>experiencias fotográficas</i>) comienzan <span class='nb'>desde S/&nbsp;5,500.</span></p><p>Lo que se construye aquí es algo que va a existir mucho <i>después</i> de la fiesta. Fotografías que los transportan otra vez a la luz de esa tarde, a la risa, al abrazo.</p><p>Por eso cada propuesta se arma a medida, a partir de una <i>conversación</i> sobre cómo imaginan su boda y qué les gustaría tener entre las manos cuando pase el <i>tiempo</i>. Si esto se parece a lo que buscan, escríbannos. Lo demás lo vamos armando <a class='jl' href='/contacto'>juntos</a>.</p>",
  cta:"¡Escríbenos!",
  c_h:"¡Conversemos!",c_sub:"<span class=\"l1\"><span class=\"m\">Gracias por considerar</span></span><span class=\"l2\"><span class=\"m\">hacernos parte de su</span></span><span class=\"l3\"><span class=\"m\">celebración.</span></span>",
  c_p1:"Queremos conocer su historia, saber qué están planeando y conversar sobre cómo podemos acompañarlos. Estaremos encantados de responderles.",
@@ -47,7 +47,7 @@ en:{nav_home:"Home",nav_alb:"Albums",nav_video:"Video",nav_about:"About",nav_ser
  about2_a:"Every image is a treasured piece, chosen and edited with <i>sensitivity</i>. Photographs to live today. Images to return to later.",about2_b:"Made by <i>people</i>. Made by <i>artists</i>.",
  next_serv:"Next · Services",next_home:"Back to start",
  serv_h:"Services",
- serv_p:"<p>Our <u>Fotogramas</u> (or <i>photographic experiences</i>) start at <span class='nb'>S/&nbsp;5,500.</span></p><p>What we build here will exist long <i>after</i> the party. Photographs that carry you back to the light of that afternoon, to the laughter, to the embrace.</p><p>That is why every proposal is tailored, starting from a <i>conversation</i> about how you imagine your wedding and what you would like to hold in your hands as <i>time</i> goes by. If this sounds like what you are looking for, write to us. The rest we build <a class='jl' href='#contacto'>together</a>.</p>",
+ serv_p:"<p>Our <u>Fotogramas</u> (or <i>photographic experiences</i>) start at <span class='nb'>S/&nbsp;5,500.</span></p><p>What we build here will exist long <i>after</i> the party. Photographs that carry you back to the light of that afternoon, to the laughter, to the embrace.</p><p>That is why every proposal is tailored, starting from a <i>conversation</i> about how you imagine your wedding and what you would like to hold in your hands as <i>time</i> goes by. If this sounds like what you are looking for, write to us. The rest we build <a class='jl' href='/contacto'>together</a>.</p>",
  cta:"Write to us!",
  c_h:"Let’s talk!",c_sub:"<span class=\"l1\"><span class=\"m\">Thank you for considering</span></span><span class=\"l2\"><span class=\"m\">us as part of your</span></span><span class=\"l3\"><span class=\"m\">celebration.</span></span>",
  c_p1:"We would love to hear your story, learn what you are planning and talk about how we can accompany you. We will be happy to answer.",
@@ -176,7 +176,7 @@ function initSeal(seal,src){
   };
   im.src=src;
 }
-defer(()=>{ initSeal($('#seal'),'assets/logo/sello-papel.png?v=1'); initSeal($('#seal2'),'assets/logo/Sello%20Escribenos.png?v=1'); });
+defer(()=>{ initSeal($('#seal'),'/assets/logo/sello-papel.png?v=1'); initSeal($('#seal2'),'/assets/logo/Sello%20Escribenos.png?v=1'); });
 /* Nosotros, 2.ª pantalla: si existe la imagen compuesta (PNG con las 3 fotos), reemplaza a los 3 marcos sueltos */
 defer(function(){
   const src=(SLIDES.retratos||[])[0]; const pols=$('.polaroids'); if(!src||!pols) return;
@@ -283,7 +283,7 @@ function setAlbum(i){ clearTimeout(ibHideT);
 function buildAlbums(){
   if(!albumsEl||!boxEl) return; const T=['clay','sage','dusk','sand'];
   ALBUMS.forEach((a,i)=>{
-    const cd=document.createElement('a'); cd.className='cd'; cd.href='#album/'+a.slug; cd.setAttribute('data-reveal',''); cd.style.setProperty('--d',(i%2)*.09+'s');
+    const cd=document.createElement('a'); cd.className='cd'; cd.href='/album/'+a.slug; cd.setAttribute('data-reveal',''); cd.style.setProperty('--d',(i%2)*.09+'s');
     const setR=r=>{ cd.style.setProperty('--r',r); cd.style.setProperty('--k',Math.min(1,r)); };
     setR(a.r||1.3333);
     const cv=document.createElement('div'); cv.className='cv';
@@ -388,7 +388,7 @@ function layoutGallery(){
 function renderAlbumHead(){
   if(!curAlbum) return; const d=I18N[lang], a=curAlbum;
   $('#albLoc').textContent=a.loc||d.alb_loc; $('#albCouple').textContent=a.couple||d.alb_couple;
-  const nx=ALBUMS[(ALBUMS.indexOf(a)+1)%ALBUMS.length], nl=$('#albNext'); nl.href='#album/'+nx.slug; nl.hidden=ALBUMS.length<2;
+  const nx=ALBUMS[(ALBUMS.indexOf(a)+1)%ALBUMS.length], nl=$('#albNext'); nl.href='/album/'+nx.slug; nl.hidden=ALBUMS.length<2;
   document.title=(a.couple||d.alb_couple)+' · Registro';
   figs.forEach((f,i)=>f.setAttribute('aria-label',d.photo+' '+(i+1)));
 }
@@ -609,7 +609,7 @@ let vmWarm=false;
 function videoShow(sub){
   if(!vmWarm){ vmWarm=true; ['https://player.vimeo.com','https://i.vimeocdn.com','https://f.vimeocdn.com'].forEach(h=>{ const l=document.createElement('link'); l.rel='preconnect'; l.href=h; l.crossOrigin=''; document.head.append(l); }); }   /* conexión lista antes del primer play */
   const hm=$('#vhMain'), hs=$('#vhSub');
-  if(!carMain) carMain=createCarousel($('#vsMain'),VIDEOS,it=>{ location.hash='#video/'+it.slug; });
+  if(!carMain) carMain=createCarousel($('#vsMain'),VIDEOS,it=>{ go('/video/'+it.slug); });
   const proj=sub&&VIDEOS.find(v=>v.slug===sub&&v.hub);
   if(proj){
     if(subSlug!==sub){ $('#vsSub .vtrack').innerHTML=''; carSub=createCarousel($('#vsSub'),proj.hub,()=>{}); subSlug=sub; }
@@ -625,33 +625,57 @@ addEventListener('keydown',e=>{
   const sub=!$('#vhSub').hidden, car=sub?carSub:carMain; if(!car) return;
   if(e.key==='ArrowRight'){ car.go(1); e.preventDefault(); }
   else if(e.key==='ArrowLeft'){ car.go(-1); e.preventDefault(); }
-  else if(e.key==='Escape'&&sub){ location.hash='#video'; }
+  else if(e.key==='Escape'&&sub){ go('/video'); }
 });
 
-/* ===================== Router (hash) ===================== */
+/* ===================== Router (rutas limpias · History API) ===================== */
 const ROUTES=['home','albumes','video','nosotros','servicios','contacto'];
 let current=null, dotIO=null;
-function parseHash(){
-  let h=decodeURIComponent(location.hash.replace('#',''))||'home';
-  if(h==='portafolio'){ h='albumes'; history.replaceState(null,'','#albumes'); }          /* enlaces antiguos */
+const SITE='https://www.registroalbum.com';
+const CLEAN=/^\/(albumes|video|nosotros|servicios|contacto)?$|^\/(album|video)\/[^/]+$/;
+function go(p){ if(p===location.pathname) return; history.pushState(null,'',p); route(); }
+/* enlaces antiguos con # (…/#album/darinka-rudy, …/#contacto, #portafolio) → ruta limpia */
+function legacyHash(){
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  if(!h) return false;
+  const r=h.split('/')[0];
+  if(!(h==='portafolio'||r==='album'||ROUTES.includes(r))) return false;
+  const p=h==='portafolio'?'/albumes':h==='home'?'/':'/'+h;
+  history.replaceState(null,'',p); return true;
+}
+function parsePath(){
+  let h=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'')||'home';
+  if(h==='portafolio'){ h='albumes'; history.replaceState(null,'','/albumes'); }
   const [r,arg]=h.split('/');
   if(r==='album'){
     const a=ALBUMS.find(x=>x.slug===arg);
     if(a) return {key:'album/'+a.slug,page:'album',album:a};
-    history.replaceState(null,'','#albumes'); return {key:'albumes',page:'albumes'};
+    history.replaceState(null,'','/albumes'); return {key:'albumes',page:'albumes'};
   }
   if(r==='video'){
     const p=arg&&VIDEOS.find(v=>v.slug===arg&&v.hub);
     if(p) return {key:'video/'+p.slug,page:'video',sub:p.slug};
-    if(arg) history.replaceState(null,'','#video');
+    if(arg) history.replaceState(null,'','/video');
     return {key:'video',page:'video'};
   }
   return ROUTES.includes(r)?{key:r,page:r}:{key:'home',page:'home'};
 }
+/* los enlaces internos navegan sin recargar; Ctrl/⌘/clic central/_blank siguen funcionando normal */
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.target||a.hasAttribute('download')) return;
+  const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin) return;
+  const p=u.pathname.replace(/\/+$/,'')||'/';
+  if(!CLEAN.test(p)) return;
+  e.preventDefault(); go(p);
+});
 function route(){
-  const R=parseHash();
+  const R=parsePath();
   if(R.key===current) return;
   current=R.key; curAlbum=R.album||null;
+  { const cn=$('link[rel="canonical"]'); if(cn) cn.href=SITE+(R.key==='home'?'/':'/'+R.key); }
   if(lb.classList.contains('open')){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   setDrawer(false);
   $$('.page').forEach(p=>p.hidden=p.dataset.page!==R.page);
@@ -681,10 +705,12 @@ function buildDots(page){
   screens.forEach(s=>dotIO.observe(s));
 }
 $$('[data-down]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=a.closest('.screen').nextElementSibling;if(n)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
-addEventListener('hashchange',route);
+addEventListener('popstate',route);
+addEventListener('hashchange',()=>{ if(legacyHash()) route(); });
 
 
 
 applyLang();
+legacyHash();
 route();
 document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); });
