@@ -1,0 +1,10 @@
+# Rutas limpias (sin #): todas sirven la misma index.html y main.js decide qué página mostrar.
+/portafolio  /albumes  301
+/albumes     /index.html  200
+/albumes/    /index.html  200
+/album/*     /index.html  200
+/video       /index.html  200
+/video/*     /index.html  200
+/nosotros    /index.html  200
+/servicios   /index.html  200
+/contacto    /index.html  200
