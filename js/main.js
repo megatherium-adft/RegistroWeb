@@ -30,7 +30,9 @@ es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",
  about2_a:"Cada imagen es una pieza preciada, elegida y editada con <i>sensibilidad</i>. Fotografías para vivirlas hoy. Imágenes para volver a ellas después.",about2_b:"Hecho por <i>personas</i>. Hecho por <i>artistas</i>.",
  next_serv:"Siguiente · Servicios",next_home:"Volver al inicio",
  serv_h:"Servicios",
- serv_p:"<p>Nuestros <u>Fotogramas</u> (o <i>experiencias fotográficas</i>) comienzan <span class='nb'>desde S/&nbsp;5,500.</span></p><p>Lo que se construye aquí es algo que va a existir mucho <i>después</i> de la fiesta. Fotografías que los transportan otra vez a la luz de esa tarde, a la risa, al abrazo.</p><p>Por eso cada propuesta se arma a medida, a partir de una <i>conversación</i> sobre cómo imaginan su boda y qué les gustaría tener entre las manos cuando pase el <i>tiempo</i>. Si esto se parece a lo que buscan, escríbannos. Lo demás lo vamos armando <a class='jl' href='/contacto'>juntos</a>.</p>",
+ serv_p1:"Nuestros <u>Fotogramas</u> (o <i>experiencias fotográficas</i>) comienzan <span class='nb'>desde S/&nbsp;5,500.</span>",
+ serv_p2:"Lo que se construye aquí es algo que va a existir mucho <i>después</i> de la fiesta. Fotografías que los transportan otra vez a la luz de esa tarde, a la risa, al abrazo.",
+ serv_p3:"Por eso cada propuesta se arma a medida, a partir de una <i>conversación</i> sobre cómo imaginan su boda y qué les gustaría tener entre las manos cuando pase el <i>tiempo</i>. Si esto se parece a lo que buscan, escríbannos. Lo demás lo vamos armando <a class='jl' href='/contacto'>juntos</a>.",
  cta:"¡Escríbenos!",
  c_h:"¡Conversemos!",c_sub:"<span class=\"l1\"><span class=\"m\">Gracias por considerar</span></span><span class=\"l2\"><span class=\"m\">hacernos parte de su</span></span><span class=\"l3\"><span class=\"m\">celebración.</span></span>",
  c_p1:"Queremos conocer su historia, saber qué están planeando y conversar sobre cómo podemos acompañarlos. Estaremos encantados de responderles.",
@@ -47,7 +49,9 @@ en:{nav_home:"Home",nav_alb:"Albums",nav_video:"Video",nav_about:"About",nav_ser
  about2_a:"Every image is a treasured piece, chosen and edited with <i>sensitivity</i>. Photographs to live today. Images to return to later.",about2_b:"Made by <i>people</i>. Made by <i>artists</i>.",
  next_serv:"Next · Services",next_home:"Back to start",
  serv_h:"Services",
- serv_p:"<p>Our <u>Fotogramas</u> (or <i>photographic experiences</i>) start at <span class='nb'>S/&nbsp;5,500.</span></p><p>What we build here will exist long <i>after</i> the party. Photographs that carry you back to the light of that afternoon, to the laughter, to the embrace.</p><p>That is why every proposal is tailored, starting from a <i>conversation</i> about how you imagine your wedding and what you would like to hold in your hands as <i>time</i> goes by. If this sounds like what you are looking for, write to us. The rest we build <a class='jl' href='/contacto'>together</a>.</p>",
+ serv_p1:"Our <u>Fotogramas</u> (or <i>photographic experiences</i>) start at <span class='nb'>S/&nbsp;5,500.</span>",
+ serv_p2:"What we build here will exist long <i>after</i> the party. Photographs that carry you back to the light of that afternoon, to the laughter, to the embrace.",
+ serv_p3:"That is why every proposal is tailored, starting from a <i>conversation</i> about how you imagine your wedding and what you would like to hold in your hands as <i>time</i> goes by. If this sounds like what you are looking for, write to us. The rest we build <a class='jl' href='/contacto'>together</a>.",
  cta:"Write to us!",
  c_h:"Let’s talk!",c_sub:"<span class=\"l1\"><span class=\"m\">Thank you for considering</span></span><span class=\"l2\"><span class=\"m\">us as part of your</span></span><span class=\"l3\"><span class=\"m\">celebration.</span></span>",
  c_p1:"We would love to hear your story, learn what you are planning and talk about how we can accompany you. We will be happy to answer.",
@@ -70,6 +74,7 @@ function applyLang(){
   $$('.ph-label').forEach(l=>l.textContent=d.ph);
   menuBtn.setAttribute('aria-label',d.menu); $('#drawerClose').setAttribute('aria-label',d.close+' '+d.menu.toLowerCase()); drawer.setAttribute('aria-label',d.menu);
   renderQuotes(); renderAlbumHead(); albInfoRefresh(); videoLang(); { const s2=$('#seal2'); if(s2) s2.setAttribute('aria-label',I18N[lang].cta.replace(/[¡!]/g,'')); }
+  svSplit();
 }
 $('#lang').addEventListener('click',()=>{
   lang = lang==='es'?'en':'es'; store.set('registro-lang',lang);
@@ -177,6 +182,97 @@ function initSeal(seal,src){
   im.src=src;
 }
 defer(()=>{ initSeal($('#seal'),'/assets/logo/sello-papel.png?v=1'); initSeal($('#seal2'),'/assets/logo/Sello%20Escribenos.png?v=1'); });
+/* ===================== Servicios · Carta =====================
+   · Tres marcos de foto comparten un solo "director": cambia UNA foto a la vez (fundido de 1,5 s cada ~3,4 s) y nunca se repite una foto entre marcos.
+   · El primer marco siempre arranca con Servicios-6, 9 u 8 (al azar).
+   · La declaración de la 2.ª pantalla se enciende palabra por palabra con el scroll; las dos fotos laterales se desplazan en sentido contrario. */
+var svTicking=false, svTimer=null, svBusy=false, svTick_=0, svSlots=[], svAge=[];
+var SV_FADE=1500, SV_GAP=3400;
+const svCache={};
+function svLoad(src){ return svCache[src]||(svCache[src]=new Promise(res=>{ const im=new Image(); im.onload=()=>{ if(im.decode) im.decode().then(()=>res(true),()=>res(true)); else res(true); }; im.onerror=()=>res(false); im.src=src; })); }
+var svBad=new Set();
+function svSeen(el){ const r=el.getBoundingClientRect(), vh=innerHeight, h=Math.max(1,r.height); return Math.min(r.bottom,vh)-Math.max(r.top,0) > h*.35 && r.right>0 && r.left<innerWidth; }   /* ¿se ve al menos un 35 % del marco? */
+function svSplit(){                      /* envuelve cada palabra de la declaración en un <span class="w"> (conserva las cursivas) */
+  const el=document.getElementById('svSt'); if(!el) return;
+  const walk=n=>{ [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const parts=c.nodeValue.split(/(\s+)/); const f=document.createDocumentFragment();
+      parts.forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)) f.append(p); else { const s=document.createElement('span'); s.className='w'; s.textContent=p; f.append(s); } });
+      c.replaceWith(f);
+    } else if(c.nodeType===1) walk(c);
+  }); };
+  walk(el); el.classList.add('st-on');
+  requestAnimationFrame(()=>{ if(typeof svTick==='function') svTick(); });
+}
+function svPick(list){
+  const inUse=new Set(svSlots.map(s=>s.cur)); let c=[];
+  for(let k=0;k<list.length;k++) if(!inUse.has(k)&&!svBad.has(k)) c.push(k);
+  c.sort((a,b)=>svAge[a]-svAge[b]); c=c.slice(0,4);
+  return c.length?c[Math.floor(Math.random()*c.length)]:null;
+}
+function svSetNow(s,k,list){
+  const l=s.layers[s.front], o=s.layers[1-s.front];
+  l.src=list[k]; l.style.transition='none'; l.style.opacity=1; l.style.transform='none'; l.style.zIndex=2;
+  o.style.transition='none'; o.style.opacity=0; o.style.zIndex=1;
+  s.cur=k; svAge[k]=++svTick_;
+}
+async function svStep(){
+  if(svBusy||document.hidden||current!=='servicios') return;
+  const list=SLIDES.servicios||[]; const v=svSlots.filter(s=>svSeen(s.el)).sort((a,b)=>a.last-b.last);
+  if(!v.length) return;
+  const s=v[0], k=svPick(list); if(k==null) return;
+  svBusy=true;
+  const ok=await svLoad(list[k]);        /* nunca se funde hacia un marco vacío */
+  if(!ok){ svBad.add(k); svBusy=false; return; }
+  if(current!=='servicios'){ svBusy=false; return; }
+  const inc=s.layers[1-s.front], out=s.layers[s.front];
+  inc.src=list[k]; inc.style.transition='none'; inc.style.opacity=0; inc.style.transform=reduce?'none':'scale(1.045)'; inc.style.zIndex=3; out.style.zIndex=2;
+  void inc.offsetWidth;
+  inc.style.transition=`opacity ${SV_FADE}ms cubic-bezier(.45,0,.2,1),transform ${SV_FADE}ms cubic-bezier(.16,1,.3,1)`;
+  inc.style.opacity=1; inc.style.transform='none';
+  s.cur=k; s.last=++svTick_; svAge[k]=++svTick_;
+  setTimeout(()=>{ out.style.transition='none'; out.style.opacity=0; inc.style.zIndex=2; s.front=1-s.front; svBusy=false; },SV_FADE+60);
+}
+function svStart(){
+  const list=SLIDES.servicios||[]; if(!list.length) return;
+  const els=$$('.sv2-sl'); if(!els.length) return;
+  if(!svSlots.length){
+    svSlots=els.map((el,i)=>{ const layers=[0,1].map(()=>{ const im=document.createElement('img'); im.alt=''; im.draggable=false; im.decoding='async'; el.append(im); return im; });
+      return {el,i,cur:-1,last:0,front:0,layers}; });
+  }
+  svAge=list.map(()=>0); svBusy=false;
+  svBad=new Set();
+  const firsts=list.map((p,i)=>/Servicios-(6|8|9)\./i.test(p)?i:-1).filter(i=>i>=0);
+  const first=firsts[Math.floor(Math.random()*firsts.length)];
+  const rest=list.map((_,i)=>i).filter(i=>i!==first);
+  for(let i=rest.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
+  svSlots.forEach(s=>{ s.front=0; s.last=0; s.cur=-1; });
+  svSetNow(svSlots[0],first,list); if(svSlots[1]) svSetNow(svSlots[1],rest[0],list); if(svSlots[2]) svSetNow(svSlots[2],rest[1],list);
+  clearInterval(svTimer); svTimer=setInterval(svStep,SV_GAP);
+  list.forEach(src=>defer(()=>svLoad(src)));        /* el resto de fotos se pide cuando el navegador está libre */
+  svTick();
+}
+function svStop(){ clearInterval(svTimer); svTimer=null; }
+function svTick(){
+  svTicking=false; if(current!=='servicios') return;
+  const sec=$('.sv2-2'); if(!sec) return;
+  const vh=innerHeight, r=sec.getBoundingClientRect();
+  if(r.bottom<-60||r.top>vh+60) return;
+  const st=$('#svSt'), words=st?st.querySelectorAll('.w'):[];
+  if(!reduce&&words.length){
+    const p=Math.max(0,Math.min(1,(vh*.72-r.top)/r.height)), n=words.length;
+    words.forEach((w,i)=>{ const t=Math.max(0,Math.min(1,p*1.12*(n+3)-i)); w.style.opacity=(.14+.86*t).toFixed(3); });
+  }
+  const L=$('.sv2-ml'), R=$('.sv2-mr');
+  if(L&&R){
+    if(reduce||innerWidth<=860){ L.style.transform=R.style.transform=''; }
+    else { const prog=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+      L.style.transform=`translate3d(0,${(30-60*prog).toFixed(2)}%,0)`; R.style.transform=`translate3d(0,${(-30+60*prog).toFixed(2)}%,0)`; }
+  }
+}
+addEventListener('scroll',()=>{ if(!svTicking){svTicking=true;requestAnimationFrame(svTick)} },{passive:true});
+addEventListener('resize',()=>{ if(!svTicking){svTicking=true;requestAnimationFrame(svTick)} });
+
 /* Nosotros, 2.ª pantalla: si existe la imagen compuesta (PNG con las 3 fotos), reemplaza a los 3 marcos sueltos */
 defer(function(){
   const src=(SLIDES.retratos||[])[0]; const pols=$('.polaroids'); if(!src||!pols) return;
@@ -688,6 +784,7 @@ function route(){
   if(R.page!=='album') document.title='Registro · Fotografía de bodas en Lima';
   if(R.page==='album'){ buildGallery(R.album); renderAlbumHead(); }
   observeReveals(page);
+  if(R.page==='servicios') svStart(); else svStop();
   if(R.page==='video') videoShow(R.sub); else videoLeave();
   if(R.page!=='album') galGen++;
   if(['albumes','nosotros','servicios','contacto'].includes(R.page)) flushDefer();
