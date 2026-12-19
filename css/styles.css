@@ -656,71 +656,85 @@ body.swapping .drawer{opacity:0}
 
 
 /* =====================================================================
-   V5 · Servicios (diseño final)
-   Medidas de la referencia (1920×1114): título 15vw con la altura de las mayúsculas alineada al borde superior del marco,
-   marco 827×906 (53.3vw→96.4vw), texto 4.27vw→43.75vw alineado al borde inferior del marco, sello centrado en 50%.
+   V6 · Servicios (Carta): tres pantallas de lectura
+   1) título + frase del precio + foto alta · 2) declaración que se enciende con el scroll + dos fotos laterales · 3) texto + sello de papel
    ===================================================================== */
-.sv-page{position:relative;display:block;padding:0;overflow:hidden;min-height:max(100svh,calc(var(--nav-h) + 4.3vw + 47.2vw + 3.3vw))}
-.sv-h{position:absolute;z-index:1;left:3vw;top:calc(var(--nav-h) + 4.3vw);margin:0;font-family:var(--display);font-style:normal;font-weight:400;color:var(--red);
-  font-size:15vw;line-height:1;letter-spacing:-.042em;white-space:nowrap}
+.sv2{position:relative}
+.sv2 u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px}
+.sv2 .nb{white-space:nowrap;color:var(--red)}
+.sv2 i{font-style:italic}
+
+/* --- fotos: marcos con dos capas para fundir de una a otra --- */
+.sv2-sl{position:absolute;inset:0;overflow:hidden;background:#d9d2c8}
+.sv2-sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+
+/* --- pantalla 1 --- */
+.sv2-1{display:grid;grid-template-columns:minmax(0,1fr) 38vw;column-gap:5vw;min-height:100vh;min-height:100svh;padding-top:var(--nav-h)}
+.sv2-l{display:flex;flex-direction:column;justify-content:space-between;padding:3.2vw 0 4.6vw 4.27vw}
+.sv-h{margin:0;font-family:var(--display);font-style:normal;font-weight:400;color:var(--red);font-size:9.6vw;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
 .sv-h[data-reveal]{opacity:1;transform:none;transition:none}
-.sv-h .ln{display:block;padding:.05em .06em;margin:-.05em -.06em}
-.sv-h .ln>span{display:block;clip-path:inset(-.1em 100% -.1em -.1em);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1)}
-.sv-h.in .ln>span{clip-path:inset(-.1em -.1em -.1em -.1em)}
-@supports (text-box:trim-both cap alphabetic){.sv-h .ln{text-box:trim-both cap alphabetic}}
-@supports not (text-box:trim-both cap alphabetic){.sv-h{margin-top:-.19em}}
+.sv-h .ln{display:block;padding:.06em .06em .08em;margin:-.06em -.06em -.08em}
+.sv-h .ln>span{display:block;clip-path:inset(-.1em -.1em -.1em -.1em);transform:translateY(0)}
+.sv-h[data-reveal]:not(.in) .ln>span{clip-path:inset(-.1em 100% -.1em -.1em)}
+.sv-h .ln>span{transition:clip-path 1.2s cubic-bezier(.16,1,.3,1)}
+.sv2-lede{margin:0;font-family:var(--display);font-size:4.7vw;line-height:1.04;letter-spacing:-.015em;max-width:11.6em;text-wrap:pretty}
+.sv2-ph{position:relative;min-height:0}
+.sv2-ph[data-reveal]{opacity:1;transform:none;transition:none}
+.sv2-ph[data-reveal] .sv2-sl{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.175,1) var(--d,0s)}
+.sv2-ph[data-reveal].in .sv2-sl{clip-path:inset(0)}
 
-.sv-stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,39.7vw) 43.07vw;justify-content:space-between;align-items:stretch;
-  padding:calc(var(--nav-h) + 4.3vw) 3.6vw 3.3vw 4.27vw;box-sizing:border-box;pointer-events:none}
-.sv-stage>*{pointer-events:auto}
-.sv{display:flex;flex-direction:column;justify-content:flex-end;width:auto;min-height:0;padding:0}
-.sv .copy-body{max-width:none;font-size:clamp(18px,1.5vw,34px);line-height:1.22;letter-spacing:-.012em;text-wrap:pretty}
-.sv .copy-body[data-reveal]{opacity:1;transform:none;transition:none}
-.sv .copy-body p{margin:0 0 1.15em;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
-.sv .copy-body p:last-child{margin-bottom:0}
-.sv .copy-body.in p{opacity:1;transform:none}
-.sv .copy-body.in p:nth-child(1){transition-delay:.32s}
-.sv .copy-body.in p:nth-child(2){transition-delay:.42s}
-.sv .copy-body.in p:nth-child(3){transition-delay:.52s}
-.sv-frame{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:auto;aspect-ratio:827/906;overflow:hidden;background:#e9e2d6}
-.sv-fw[data-reveal]{opacity:1;transform:none;transition:none}
-.sv-fw .sv-frame{clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.16,1,.3,1) var(--d,0s)}
-.sv-fw.in .sv-frame{clip-path:inset(0)}
-.sv-fw .sv-frame .ss{transform:scale(1.07);transition:transform 1.6s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .08s)}
-.sv-fw.in .sv-frame .ss{transform:none}
+/* --- pantalla 2 --- */
+.sv2-2{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:0 22vw}
+.sv2-st{margin:0;font-family:var(--display);font-size:clamp(30px,4.9vw,120px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.sv2-mg{position:absolute;width:15vw;aspect-ratio:3/4;overflow:hidden;background:#d9d2c8;will-change:transform}
+.sv2-ml{left:5.6vw;bottom:3vw}.sv2-mr{right:5.6vw;top:3vw}
+@media (prefers-reduced-motion:no-preference){.sv2-st.st-on .w{opacity:.14}}
 
-/* enlace "juntos": subrayado que se vuelve rojo */
-.sv .copy-body a.jl{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:color .22s var(--ease-out)}
-.sv .copy-body a.jl:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* --- pantalla 3 --- */
+.sv2-3{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;column-gap:5vw;align-items:center;padding:0 4.27vw 0 4.27vw}
+.sv2-tx{margin:0;max-width:26em;font-family:var(--text);font-size:clamp(18px,2.15vw,40px);line-height:1.5}
+.sv2-c{display:grid;justify-items:center}
+.sv2-c[data-reveal]{transform:translateY(-8px) scale(1.05);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
+.sv2-c[data-reveal].in{transform:none}
 
-/* sello "escríbenos": enlace a Contacto. Cae como un sello; al pasar el cursor se levanta */
-.sv-seal{position:absolute;z-index:6;left:50%;top:52.9%;bottom:auto;width:15.2vw;translate:-50% -50%;display:block;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  scale:1;rotate:0deg;transition:scale .5s var(--ease-out),rotate .5s var(--ease-out)}
-.sv-seal img,.sv-seal .seal-ph{transition:filter .5s var(--ease-out),box-shadow .5s var(--ease-out)}
-.sv-seal img{filter:drop-shadow(0 1px 2px rgba(40,28,16,.1))}
+/* enlace "juntos": al pasar el cursor pasa a serif cursiva y se vuelve rojo */
+.sv2 a.jl{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:color .22s var(--ease-out)}
+.sv2 a.jl:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.sv2 a.jl:hover{font-family:var(--display);font-style:italic;font-size:1.16em;line-height:1;color:var(--red)}}
+.sv2 a.jl:focus-visible{font-family:var(--display);font-style:italic;font-size:1.16em;line-height:1;color:var(--red)}
+
+/* sello "escríbenos": enlace a Contacto. Sutil: gana sombra con el cursor y se expande apenas al presionar */
+.sv-seal{position:relative;left:auto;bottom:auto;width:23vw;z-index:2;display:block;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transform:none;transform-origin:50% 55%;transition:transform .9s var(--ease-out)}
+.sv-seal img{filter:drop-shadow(0 1px 3px rgba(40,28,16,.14));transition:filter .5s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
-  .sv-seal:hover,.sv-page:has(.jl:hover) .sv-seal{scale:1.04;rotate:-2.2deg}
-  .sv-seal:hover img,.sv-page:has(.jl:hover) .sv-seal img{filter:drop-shadow(0 7px 9px rgba(40,28,16,.15))}
-  .sv .copy-body a.jl:hover,.sv-page:has(.sv-seal:hover) .sv .copy-body a.jl{color:var(--red)}
+  .sv-seal:hover{transform:scale(1.012);transition-duration:.8s}
+  .sv-seal:hover img{filter:drop-shadow(0 4px 7px rgba(40,28,16,.16))}
 }
-.sv-seal:active{scale:.972;rotate:0deg;transition-duration:.12s}
+.sv-seal:active{transform:scale(1.035);transition-duration:.45s}
+.sv-seal:active img{filter:drop-shadow(0 6px 9px rgba(40,28,16,.18));transition-duration:.3s}
 .sv-seal:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:50%}
 
 @media (max-width:860px){
-  .sv-page{display:flex;flex-direction:column;min-height:0;padding:calc(var(--nav-h) + 22px) 20px 70px}
-  .sv-h{position:static;font-size:clamp(76px,27vw,130px);line-height:1;margin:0 0 18px -.02em}
-  .sv-stage{display:contents}
-  .sv-fw{order:1;width:100%}
-  .sv-seal{order:2;position:relative;left:auto;top:auto;translate:none;width:46vw;margin:-9vw auto 0}
-  .sv{order:3;margin-top:22px}
-  .sv .copy-body{font-size:19px}
+  .sv2-1{display:flex;flex-direction:column;min-height:0;padding:calc(var(--nav-h) + 22px) 20px 28px}
+  .sv2-l{display:contents}
+  .sv-h{order:1;font-size:clamp(70px,24vw,130px);line-height:.95;margin:0 0 18px -.02em}
+  .sv2-ph{order:2;aspect-ratio:4/5}
+  .sv2-lede{order:3;font-size:clamp(30px,8.6vw,48px);margin-top:24px;max-width:none}
+  .sv2-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;place-items:start stretch;padding:64px 20px}
+  .sv2-st{grid-column:1/-1;order:-1;font-size:clamp(30px,8.6vw,48px);margin-bottom:26px}
+  .sv2-mg{position:relative;inset:auto;width:auto}
+  .sv2-3{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:28px 20px 96px;gap:40px}
+  .sv2-tx{font-size:19px;line-height:1.5;max-width:none}
+  .sv-seal{width:62vw;margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){
-  .sv-h .ln>span{clip-path:none;transition:none}
-  .sv-fw .sv-frame{clip-path:none;transition:none}.sv-fw .sv-frame .ss{transform:none;transition:none}
-  .sv .copy-body p{opacity:1;transform:none;transition:none}
+  .sv-h .ln>span{clip-path:none!important;transition:none}
+  .sv2-ph[data-reveal] .sv2-sl{clip-path:none;transition:none}
+  .sv2-c[data-reveal]{transform:none;transition:none}
   .sv-seal{transition:none}
 }
+
 
 /* Sellos: no se muestra ningún marcador; el sello aparece solo cuando su PNG ya está cargado y ajustado */
 .seal:not(.has-img){visibility:hidden}
