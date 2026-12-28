@@ -69,7 +69,8 @@ function applyLang(){
     const v=d[el.dataset.i18n]; if(v==null) return;
     if(el.hasAttribute('data-spread')) splitSpread(el,v); else el.innerHTML=v;
   });
-  $$('#lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
+  $$('#lang span,#hnLang span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
+  { const hm=$('#hnMenu'); if(hm){ hm.setAttribute('aria-label',d.menu); $('#hpanel').setAttribute('aria-label',d.menu); $('#hpClose').setAttribute('aria-label',d.close+' '+d.menu.toLowerCase()); } }
   $('#lbClose').setAttribute('aria-label',d.lbclose);$('#lbPrev').setAttribute('aria-label',d.lbprev);$('#lbNext').setAttribute('aria-label',d.lbnext);
   $$('.ph-label').forEach(l=>l.textContent=d.ph);
   menuBtn.setAttribute('aria-label',d.menu); $('#drawerClose').setAttribute('aria-label',d.close+' '+d.menu.toLowerCase()); drawer.setAttribute('aria-label',d.menu);
@@ -774,6 +775,7 @@ function route(){
   { const cn=$('link[rel="canonical"]'); if(cn) cn.href=SITE+(R.key==='home'?'/':'/'+R.key); }
   if(lb.classList.contains('open')){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   setDrawer(false);
+  document.documentElement.setAttribute('data-route',R.page);
   $$('.page').forEach(p=>p.hidden=p.dataset.page!==R.page);
   const page=$(`.page[data-page="${R.page}"]`);
   page.style.animation='none'; void page.offsetWidth; page.style.animation='';
@@ -791,6 +793,7 @@ function route(){
   if(R.page==='home'){ const hero=$('.hero'); hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go'); }
   buildDots(page);
   tickParallax(); tickNav();
+  dispatchEvent(new Event('registro:route'));
 }
 function buildDots(page){
   const dots=$('#dots'); const screens=$$('[data-screen]',page);
@@ -811,3 +814,79 @@ applyLang();
 legacyHash();
 route();
 document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); });
+
+
+/* ===================== HOME v2 (Mockup 3) · KILLSWITCH: <html data-home="v2"> ===================== */
+/* Con data-home="classic" este bloque no hace nada y el Home es el original. Solo escritorio (≥861px). */
+(function(){
+  const root=document.documentElement;
+  if(root.getAttribute('data-home')!=='v2') return;
+  const mq=matchMedia('(min-width:861px)');
+  const hnav=$('#hnav'), hpanel=$('#hpanel'), btn=$('#hnMenu'), closeB=$('#hpClose'), scrim=$('#hscrim'), logo=$('#hnLogo');
+  if(!hnav||!hpanel) return;
+  let lastFocus=null;
+
+  /* ---- panel derecho ---- */
+  function panel(o){
+    if(o===root.classList.contains('hp-open')) return;
+    root.classList.toggle('hp-open',o);
+    hpanel.setAttribute('aria-hidden',String(!o));
+    if(o) hpanel.removeAttribute('inert'); else hpanel.setAttribute('inert','');
+    btn.setAttribute('aria-expanded',String(o));
+    if(o){ lastFocus=document.activeElement; setTimeout(()=>closeB.focus({preventScroll:true}),60); }
+    else if(lastFocus&&lastFocus.focus){ lastFocus.focus({preventScroll:true}); lastFocus=null; }
+  }
+  btn.addEventListener('click',()=>panel(!root.classList.contains('hp-open')));
+  closeB.addEventListener('click',()=>panel(false));
+  scrim.addEventListener('click',()=>panel(false));
+  scrim.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  hpanel.addEventListener('click',e=>{ if(e.target.closest('a')) panel(false); });
+  addEventListener('keydown',e=>{
+    if(!root.classList.contains('hp-open')) return;
+    if(e.key==='Escape'){ panel(false); return; }
+    if(e.key==='Tab'){
+      const f=[...hpanel.querySelectorAll('a[href],button')]; if(!f.length) return;
+      const first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  mq.addEventListener&&mq.addEventListener('change',()=>panel(false));
+
+  /* ---- idioma (reusa el botón original) ---- */
+  $('#hnLang').addEventListener('click',()=>$('#lang').click());
+
+  /* ---- texto de la barra: blanco sobre foto / tinta sobre papel ---- */
+  let tk=0;
+  function tone(){
+    tk=0;
+    if(!mq.matches||root.getAttribute('data-route')!=='home') return;
+    const page=$('.page[data-page="home"]'); let ink=false;
+    for(const s of $$('.screen',page)){
+      const r=s.getBoundingClientRect();
+      if(r.top<=40&&r.bottom>40){
+        if(s.classList.contains('hero')) ink=false;
+        else{ const m=(getComputedStyle(s).backgroundColor.match(/[\d.]+/g)||[]).map(Number); ink=m.length<3||m[3]===0||(m[0]*.299+m[1]*.587+m[2]*.114)>140; }
+        break;
+      }
+    }
+    hnav.classList.toggle('ink',ink);
+  }
+  const qTone=()=>{ if(!tk) tk=requestAnimationFrame(tone); };
+  addEventListener('scroll',qTone,{passive:true});
+  addEventListener('resize',qTone);
+  addEventListener('registro:route',()=>{ panel(false); qTone(); });
+
+  /* ---- pantalla de carga: el logo viaja del centro a la esquina ---- */
+  if(root.classList.contains('hl-run')){
+    const cw=root.clientWidth, ch=root.clientHeight;
+    const cx=logo.offsetLeft+logo.offsetWidth/2, cy=logo.offsetTop+logo.offsetHeight/2;
+    const sc=Math.min(360,cw*.5)/logo.offsetWidth;
+    root.style.setProperty('--ldx',(cw/2-cx)+'px'); root.style.setProperty('--ldy',(ch/2-cy)+'px'); root.style.setProperty('--lds',sc);
+    let done=false;
+    const fly=()=>{ if(done) return; done=true; root.classList.add('hl-fly'); setTimeout(()=>{ root.classList.remove('hl-run','hl-fly'); qTone(); },2900); };
+    const go=()=>setTimeout(fly,Math.max(0,2100-performance.now()));
+    if(document.readyState==='complete') go(); else { addEventListener('load',go,{once:true}); setTimeout(fly,Math.max(0,4300-performance.now())); }
+  }
+  qTone();
+})();
