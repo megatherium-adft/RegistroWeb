@@ -26,7 +26,7 @@ es:{nav_home:"Inicio",nav_alb:"Álbumes",nav_video:"Video",nav_about:"Nosotros",
  made:"HECHO",by:"POR",humans:"HUMANOS.",artists:"ARTISTAS.",
  gal_of:"de <i>nuestro</i><br>trabajo.",video_h:"<i>en</i> movimiento",vid_back:"Todos los videos",vid_prev:"Anterior",vid_next:"Siguiente",vid_play:"Reproducir",vid_open:"Abrir proyecto",vid_close:"Cerrar video",video_p:"Aquí irá el video de la marca.",
  about_h:"Sobre nosotros<br>y <i>nuestra</i> misión",
- about_p:"<p><span class='wm'>registro</span> nace en la intersección de la fotografía, el arte y el álbum familiar.</p><p>Lo que ofrecemos son momentos interpretados por artistas. Antes de fotografiar, nos interesa conocer a cada pareja: su <i>historia</i>, sus <i>vínculos</i>, su <i>complicidad</i>.</p><p>Buscamos momentos honestos. Nos conmueve la humanidad de lo que ocurre sin ser dirigido.</p>",
+ about_p:"<p><img class='wm-inl' src='/assets/logo/registro-sin-circulo.png?v=2' alt='registro' draggable='false'> nace en la intersección de la fotografía, el arte y el álbum familiar.</p><p>Lo que ofrecemos son momentos interpretados por artistas. Antes de fotografiar, nos interesa conocer a cada pareja: su <i>historia</i>, sus <i>vínculos</i>, su <i>complicidad</i>.</p><p>Buscamos momentos honestos. Nos conmueve la humanidad de lo que ocurre sin ser dirigido.</p>",
  about2_a:"Cada imagen es una pieza preciada, elegida y editada con <i>sensibilidad</i>. Fotografías para vivirlas hoy. Imágenes para volver a ellas después.",about2_b:"Hecho por <i>personas</i>. Hecho por <i>artistas</i>.",
  next_serv:"Siguiente · Servicios",next_home:"Volver al inicio",
  serv_h:"Servicios",
@@ -45,7 +45,7 @@ en:{nav_home:"Home",nav_alb:"Albums",nav_video:"Video",nav_about:"About",nav_ser
  made:"MADE",by:"BY",humans:"HUMANS.",artists:"ARTISTS.",
  gal_of:"of <i>our</i><br>work.",video_h:"<i>in</i> motion",vid_back:"All videos",vid_prev:"Previous",vid_next:"Next",vid_play:"Play",vid_open:"Open project",vid_close:"Close video",video_p:"The brand film will live here.",
  about_h:"About us<br>and <i>our</i> mission",
- about_p:"<p><span class='wm'>registro</span> was born at the intersection of photography, art and the family album.</p><p>What we offer are moments interpreted by artists. Before photographing, we want to know each couple: their <i>story</i>, their <i>bonds</i>, their <i>complicity</i>.</p><p>We look for honest moments. We are moved by the humanity of what happens without being directed.</p>",
+ about_p:"<p><img class='wm-inl' src='/assets/logo/registro-sin-circulo.png?v=2' alt='registro' draggable='false'> was born at the intersection of photography, art and the family album.</p><p>What we offer are moments interpreted by artists. Before photographing, we want to know each couple: their <i>story</i>, their <i>bonds</i>, their <i>complicity</i>.</p><p>We look for honest moments. We are moved by the humanity of what happens without being directed.</p>",
  about2_a:"Every image is a treasured piece, chosen and edited with <i>sensitivity</i>. Photographs to live today. Images to return to later.",about2_b:"Made by <i>people</i>. Made by <i>artists</i>.",
  next_serv:"Next · Services",next_home:"Back to start",
  serv_h:"Services",
@@ -933,6 +933,7 @@ document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); })
             const w=document.createElement('span'); w.className='w'; const wi=document.createElement('span'); wi.className='wi'; wi.textContent=t; w.appendChild(wi); f.appendChild(w);
           });
           c.parentNode.replaceChild(f,c);
+        }else if(c.nodeType===1&&c.tagName==='IMG'){ const w=document.createElement('span'); w.className='w'; const wi=document.createElement('span'); wi.className='wi'; c.parentNode.insertBefore(w,c); wi.appendChild(c); w.appendChild(wi);
         }else if(c.nodeType===1&&c.tagName!=='BR') walk(c);
       });
     })(el);
