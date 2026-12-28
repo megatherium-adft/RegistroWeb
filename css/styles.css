@@ -953,14 +953,16 @@ body:has(.page[data-page="contacto"]:not([hidden])) .nav-cta{visibility:hidden}
 .hnav,.hload,.hscrim,.hpanel{display:none}
 @media (min-width:861px){
 html[data-home="v2"]{--hF:clamp(56px,6.94vw,132px)}
-html[data-home="v2"][data-route="home"] #nav{display:none}
-html[data-home="v2"][data-route="home"] .hnav{display:grid}
+html[data-home="v2"] #nav{display:none}
+html[data-home="v2"] .hnav{display:grid}
 html[data-home="v2"] .hscrim{display:block}
 html[data-home="v2"] .hpanel{display:flex}
 
 /* --- barra: sin franja, texto blanco sobre la foto --- */
 .hnav{position:fixed;left:0;right:0;top:0;height:80px;z-index:60;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;color:#fff;transition:color .3s ease;font-family:var(--text)}
 .hnav.ink{color:var(--ink)}
+.hnav.scrolled{background:var(--veil);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 rgba(11,11,11,.06)}
+.hnav{transition:color .3s ease,background-color .3s ease,box-shadow .3s ease}
 .hn-logo{width:92px;justify-self:start;pointer-events:auto;transform-origin:50% 50%;filter:none;transition:filter .3s ease}
 .hn-logo .st{stroke-dashoffset:0}
 .hn-logo .letters{opacity:1;filter:none}

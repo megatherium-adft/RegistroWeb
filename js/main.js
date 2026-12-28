@@ -860,7 +860,9 @@ document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); })
   let tk=0;
   function tone(){
     tk=0;
-    if(!mq.matches||root.getAttribute('data-route')!=='home') return;
+    if(!mq.matches) return;
+    if(root.getAttribute('data-route')!=='home'){ hnav.classList.add('ink'); hnav.classList.toggle('scrolled',scrollY>4); return; }
+    hnav.classList.remove('scrolled');
     const page=$('.page[data-page="home"]'); let ink=false;
     for(const s of $$('.screen',page)){
       const r=s.getBoundingClientRect();
