@@ -728,6 +728,27 @@ addEventListener('keydown',e=>{
 /* ===================== Router (rutas limpias · History API) ===================== */
 const ROUTES=['home','albumes','video','nosotros','servicios','contacto'];
 let current=null, dotIO=null;
+/* Al recargar (o volver con el botón del navegador) se queda donde estabas */
+history.scrollRestoration='manual';
+const SCROLL_KEY='registro-scroll';
+let restoreY=null, firstRoute=true;
+try{
+  const nt=(performance.getEntriesByType('navigation')[0]||{}).type, sv=JSON.parse(sessionStorage.getItem(SCROLL_KEY)||'null');
+  if((nt==='reload'||nt==='back_forward')&&sv&&sv.p===location.pathname&&sv.y>0) restoreY=sv.y;
+}catch(e){}
+let svT=0;
+function saveScroll(){ try{ sessionStorage.setItem(SCROLL_KEY,JSON.stringify({p:location.pathname,y:Math.round(scrollY)})); }catch(e){} }
+addEventListener('scroll',()=>{ if(!svT) svT=setTimeout(()=>{ svT=0; if(restoreY===null) saveScroll(); },150); },{passive:true});
+addEventListener('pagehide',()=>{ if(restoreY===null) saveScroll(); });
+function startRestore(){
+  const y=restoreY; if(y==null) return;
+  const apply=()=>{ if(restoreY!=null) scrollTo(0,y); };
+  const stop=()=>{ restoreY=null; ['wheel','touchstart','keydown','mousedown'].forEach(t=>removeEventListener(t,stop)); };
+  ['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,stop,{passive:true}));
+  apply(); [150,500,1000,1800].forEach(ms=>setTimeout(apply,ms));
+  addEventListener('load',apply,{once:true}); document.fonts&&document.fonts.ready.then(apply);
+  setTimeout(stop,2200);
+}
 const SITE='https://www.registroalbum.com';
 const CLEAN=/^\/(albumes|video|nosotros|servicios|contacto)?$|^\/(album|video)\/[^/]+$/;
 function go(p){ if(p===location.pathname) return; history.pushState(null,'',p); route(); }
@@ -779,7 +800,7 @@ function route(){
   $$('.page').forEach(p=>p.hidden=p.dataset.page!==R.page);
   const page=$(`.page[data-page="${R.page}"]`);
   page.style.animation='none'; void page.offsetWidth; page.style.animation='';
-  window.scrollTo(0,0);
+  if(firstRoute&&restoreY!=null){ firstRoute=false; setTimeout(startRestore,0); } else { firstRoute=false; window.scrollTo(0,0); }
   document.documentElement.classList.toggle('snap',page.hasAttribute('data-snap'));
   const navKey=R.page==='album'?'albumes':R.page;
   $$('[data-route]').forEach(a=>{ if(a.dataset.route===navKey) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });

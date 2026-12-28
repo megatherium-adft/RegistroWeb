@@ -42,6 +42,7 @@
 <script>/* Home v2: pantalla de carga (solo escritorio, solo si se entra por el Home). Sin efecto con data-home="classic". */
 (function(){var d=document.documentElement;if(d.getAttribute('data-home')!=='v2')return;
 if(innerWidth<861||location.pathname!=='/')return;d.setAttribute('data-route','home');
+try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,v=JSON.parse(sessionStorage.getItem('registro-scroll')||'null');if((n==='reload'||n==='back_forward')&&v&&v.p==='/'&&v.y>0)return}catch(e){}
 try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
 d.classList.add('hl-run')})();</script>
 </head>
