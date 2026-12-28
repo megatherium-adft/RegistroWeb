@@ -908,8 +908,19 @@ document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); })
     root.style.setProperty('--ldx',(cw/2-cx)+'px'); root.style.setProperty('--ldy',(ch/2-cy)+'px'); root.style.setProperty('--lds',sc);
     let done=false;
     const fly=()=>{ if(done) return; done=true; root.classList.add('hl-fly'); setTimeout(()=>{ root.classList.remove('hl-run','hl-fly'); qTone(); },2900); };
-    const go=()=>setTimeout(fly,Math.max(0,2100-performance.now()));
-    if(document.readyState==='complete') go(); else { addEventListener('load',go,{once:true}); setTimeout(fly,Math.max(0,4300-performance.now())); }
+    /* el logo se queda de "loading": viaja solo cuando (1) el trazo y las letras terminaron + una pausa,
+       y (2) la página cargó por completo y el Home lleva al menos 1 s con el logo a la vista. Tope de seguridad: 9 s. */
+    const MIN_DRAW=2500, HOLD_AFTER_LOAD=1000, CAP=9000;
+    let loadedAt=null;
+    const heroReady=()=>{ const im=document.querySelector('.hero .ss img'); return !!im&&im.complete&&im.naturalWidth>0; };
+    const check=()=>{
+      if(done) return;
+      const now=performance.now();
+      if(loadedAt===null&&document.readyState==='complete'&&heroReady()) loadedAt=now;
+      if(now>=CAP||(loadedAt!==null&&now>=MIN_DRAW&&now-loadedAt>=HOLD_AFTER_LOAD)){ fly(); return; }
+      setTimeout(check,80);
+    };
+    check();
   }
   qTone();
 })();
