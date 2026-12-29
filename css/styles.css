@@ -1005,8 +1005,19 @@ html.hp-open .hpanel{transform:none;visibility:visible;transition:transform .6s 
 .hp-links a{font:400 64px/1.06 var(--display);letter-spacing:-.02em;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),color .2s ease}
 html.hp-open .hp-links a{opacity:1;transform:none}
 html.hp-open .hp-links a:nth-child(1){transition-delay:.18s}html.hp-open .hp-links a:nth-child(2){transition-delay:.23s}html.hp-open .hp-links a:nth-child(3){transition-delay:.28s}html.hp-open .hp-links a:nth-child(4){transition-delay:.33s}html.hp-open .hp-links a:nth-child(5){transition-delay:.38s}html.hp-open .hp-links a:nth-child(6){transition-delay:.43s}
-.hp-links a[aria-current="page"]{font-style:italic;color:var(--red)}
-@media (hover:hover) and (pointer:fine){.hp-links a:hover{font-style:italic;color:var(--red)}}
+/* Roman -> italic: crossfade between two layers (the font swap itself can't be eased). Red is instant on contact. */
+.hp-links a[data-t]{position:relative;color:transparent}
+.hp-links a[data-t]::before,.hp-links a[data-t]::after{content:attr(data-t) / "";position:absolute;top:0;right:0;white-space:nowrap;pointer-events:none;color:var(--ink);transition:opacity .45s cubic-bezier(.45,0,.2,1),color .35s ease}
+.hp-links a[data-t]::after{font-style:italic;opacity:0}
+.hp-links a[aria-current="page"]::before,.hp-links a[aria-current="page"]::after{color:var(--red)}
+.hp-links a[aria-current="page"]::before{opacity:0}.hp-links a[aria-current="page"]::after{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .hp-links a[data-t]:hover::before,.hp-links a[data-t]:hover::after{color:var(--red);transition-duration:.45s,0s}
+  .hp-links a[data-t]:hover::before{opacity:0}.hp-links a[data-t]:hover::after{opacity:1}
+}
+.hp-links a:not([data-t])[aria-current="page"]{font-style:italic;color:var(--red)}
+@media (hover:hover) and (pointer:fine){.hp-links a:not([data-t]):hover{font-style:italic;color:var(--red)}}
+@media (prefers-reduced-motion:reduce){.hp-links a[data-t]::before,.hp-links a[data-t]::after{transition-duration:.15s,0s}}
 .hp-foot{display:flex;flex-direction:column;align-items:flex-end;gap:22px;text-align:right}
 .hp-foot p{margin:0;font:400 14px/1.7 var(--text);color:#5f5a53}
 .hp-foot p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s ease}

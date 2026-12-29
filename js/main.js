@@ -861,7 +861,10 @@ document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); })
   closeB.addEventListener('click',()=>panel(false));
   scrim.addEventListener('click',()=>panel(false));
   scrim.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
-  hpanel.addEventListener('click',e=>{ if(e.target.closest('a')) panel(false); });
+    /* mirror each link's text into data-t so CSS can crossfade roman -> italic */
+  { const nav=hpanel.querySelector('.hp-links'); if(nav){ const sync=()=>nav.querySelectorAll('a').forEach(a=>{ const t=a.textContent.trim(); if(a.dataset.t!==t) a.dataset.t=t; });
+      sync(); new MutationObserver(sync).observe(nav,{childList:true,characterData:true,subtree:true}); } }
+hpanel.addEventListener('click',e=>{ if(e.target.closest('a')) panel(false); });
   addEventListener('keydown',e=>{
     if(!root.classList.contains('hp-open')) return;
     if(e.key==='Escape'){ panel(false); return; }
