@@ -39,9 +39,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400&family=DM+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="/css/styles.css">
-<script>/* Home v2: pantalla de carga (solo escritorio, solo si se entra por el Home). Sin efecto con data-home="classic". */
+<script>/* Home v2: pantalla de carga (escritorio y celular, solo si se entra por el Home). Sin efecto con data-home="classic". */
 (function(){var d=document.documentElement;if(d.getAttribute('data-home')!=='v2')return;
-if(innerWidth<861||location.pathname!=='/')return;d.setAttribute('data-route','home');
+if(location.pathname!=='/')return;d.setAttribute('data-route','home');
 try{var n=(performance.getEntriesByType('navigation')[0]||{}).type,v=JSON.parse(sessionStorage.getItem('registro-scroll')||'null');if((n==='reload'||n==='back_forward')&&v&&v.p==='/'&&v.y>0)return}catch(e){}
 try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
 d.classList.add('hl-run')})();</script>
@@ -93,6 +93,7 @@ d.classList.add('hl-run')})();</script>
 <div class="hload" id="hload" aria-hidden="true"></div>
 <div class="hscrim" id="hscrim"></div>
 <aside class="hpanel" id="hpanel" aria-hidden="true" aria-label="Menú" inert>
+  <button class="lang hp-lang" id="hpLang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es" class="on">ES</span><span data-l="en">EN</span></button>
   <button class="hp-close" id="hpClose" type="button"><span data-i18n="close">Cerrar</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <nav class="hp-links" aria-label="Navegación">
     <a href="/" data-route="home" data-i18n="nav_home">Inicio</a>
@@ -140,6 +141,7 @@ d.classList.add('hl-run')})();</script>
         <p class="tagline" data-i18n="tagline">Momentos interpretados<br>por <i>artistas</i>.</p>
       </div>
       <div class="explore-wrap"><a class="explore" href="/albumes"><span data-i18n="explore">Explora nuestro trabajo.</span><span class="arr" aria-hidden="true">→</span></a></div>
+      <a class="hero-cta" href="/contacto" data-route="contacto" data-i18n="cta_date">Consultar fechas</a>
     </div>
 
     <div class="screen split s1" data-screen data-overlap>

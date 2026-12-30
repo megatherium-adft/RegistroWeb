@@ -947,11 +947,11 @@ body:has(.page[data-page="contacto"]:not([hidden])) .nav-cta{visibility:hidden}
 
 /* ======================================================================
    V7 · HOME v2 (Mockup 3) — KILLSWITCH: <html data-home="v2"> | "classic"
-   Todo lo nuevo vive bajo html[data-home="v2"] y solo en escritorio (≥861px).
-   Con data-home="classic" (o en móvil) nada de esto aplica y el Home es el original.
+   Todo lo nuevo vive bajo html[data-home="v2"] (escritorio y celular; el celular se ajusta en V9).
+   Con data-home="classic" nada de esto aplica y el Home y el menú son los originales.
    ====================================================================== */
 .hnav,.hload,.hscrim,.hpanel{display:none}
-@media (min-width:861px){
+@media all{
 html[data-home="v2"]{--hF:clamp(56px,6.94vw,132px);--nav-h:96px}
 html[data-home="v2"] #nav{display:none}
 html[data-home="v2"] .hnav{display:grid}
@@ -1068,3 +1068,90 @@ html[data-textfx="line"] .tf-i.tf-in{transform:none;transition:transform 1s cubi
 
 /* logo "registro" (sin elipse) dentro del texto de Nosotros */
 .wm-inl{display:inline-block;height:1.2em;width:auto;vertical-align:-.3em;margin:0 .06em 0 0;-webkit-user-drag:none;user-select:none}
+
+
+/* ======================================================================
+   V9 · CELULAR — base nativa (siempre activa) + versión móvil de Home v2 (KILLSWITCH: data-home="v2")
+   ====================================================================== */
+
+/* --- Base nativa: respuesta al tacto, sin rebote de página, áreas táctiles de 44 px, texto legible --- */
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+a,button,[role="button"],.cd,label{touch-action:manipulation}
+.hp-lang{display:none}
+.hero-cta{display:none}
+.hp-close:active{opacity:.55}
+.pager a:active{opacity:.6}
+.hp-links a[data-t]:active::before,.hp-links a[data-t]:active::after{color:var(--red);transition-duration:.2s,0s}
+.hp-links a[data-t]:active::before{opacity:0}.hp-links a[data-t]:active::after{opacity:1}
+@media (max-width:860px){
+  .dots button{position:relative}
+  .dots button::after{content:"";position:absolute;inset:-4px -12px}
+  .lang{position:relative}.lang::after{content:"";position:absolute;inset:-9px -6px}
+  .explore{padding-block:13px;margin-block:-7px}
+  .pager a{display:inline-flex;align-items:center;min-height:44px}
+  .sv2 a.jl{padding-block:12px;margin-block:-12px}
+  .cr{min-height:44px;height:auto}
+  .cl{font-size:13px}
+}
+
+/* --- Home v2 en celular --- */
+@media (max-width:860px){
+  html[data-home="v2"]{--nav-h:84px;--hF:clamp(52px,19vw,84px)}
+
+  /* barra: logo con elipse a la izquierda, "Menú" a la derecha */
+  html[data-home="v2"] .hnav{height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));grid-template-columns:1fr auto}
+  html[data-home="v2"] .hn-links,html[data-home="v2"] .hnav .hn-lang,html[data-home="v2"] .hnav .hn-right .hn-cta{display:none}
+  html[data-home="v2"] .hn-logo{width:84px}
+  html[data-home="v2"] .hn-menu{margin:0;padding:0 0 0 12px}
+
+  /* home: foto a pantalla completa, frase grande abajo a la izquierda, botón rojo */
+  html[data-home="v2"] .hero{display:block;padding-top:0;text-align:left;background:var(--night);color:#fff}
+  html[data-home="v2"] .hero .ss{position:absolute;inset:0;height:auto}
+  html[data-home="v2"] .hero .scrim{inset:0;height:auto;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 38%,rgba(0,0,0,.68))}
+  html[data-home="v2"] .hero-core{position:absolute;display:block;left:0;right:0;top:auto;bottom:calc(168px + env(safe-area-inset-bottom,0px));margin:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+  html[data-home="v2"] .hero .tagline{position:relative;order:0;padding:0;margin:0;color:#fff;text-align:left;font-size:var(--hF);line-height:.92;letter-spacing:-.03em}
+  html[data-home="v2"] .hero .explore-wrap{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:auto;top:auto;bottom:calc(108px + env(safe-area-inset-bottom,0px));padding:0;justify-content:flex-start}
+  html[data-home="v2"] .hero .explore{font-size:18px;display:flex;align-items:center;margin-block:0;padding-block:0;min-height:44px;color:#fff}
+  html[data-home="v2"] .hero-cta{display:flex;position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));height:56px;align-items:center;justify-content:center;border-radius:99px;background:var(--red);color:#fff;font:600 17px/1 var(--text);transition:transform .16s var(--ease-out),background .2s ease}
+  html[data-home="v2"] .hero-cta:active{transform:scale(.97);background:#d92200}
+  html.hl-run .hero-cta{opacity:0}
+  html.hl-fly .hero-cta{animation:hTg 1s var(--ease-out) 1.7s both}
+
+  /* panel de menú: pantalla completa */
+  html[data-home="v2"] .hpanel{width:100vw;padding:calc(72px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  html[data-home="v2"] .hp-lang{display:inline-flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 17px);left:max(16px,env(safe-area-inset-left,0px));margin:0}
+  html[data-home="v2"] .hp-close{top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px))}
+  html[data-home="v2"] .hp-links{align-items:flex-start;padding-bottom:14px;gap:0}
+  html[data-home="v2"] .hp-links a{font-size:clamp(44px,14.8vw,64px);line-height:1.08}
+  html[data-home="v2"] .hp-links a[data-t]::before,html[data-home="v2"] .hp-links a[data-t]::after{left:0;right:auto}
+  html[data-home="v2"] .hp-foot{align-items:stretch;text-align:left;gap:18px}
+  html[data-home="v2"] .hp-foot .hn-cta{display:flex;align-items:center;justify-content:center;height:56px;padding:0;font-size:17px}
+  html[data-home="v2"] .hp-foot p{font-size:14px}
+  html[data-home="v2"] .hp-foot p a{display:inline-block;padding-block:4px}
+
+  /* Álbumes */
+  html[data-home="v2"] .idx{--L:calc(100vw - 32px);padding-left:16px;padding-right:16px}
+  html[data-home="v2"] .idx-r{align-self:stretch;width:100%;flex:none}
+  html[data-home="v2"] .idx-h .rest i{margin-right:.22em}
+  html[data-home="v2"] .idx-h .rest{white-space:nowrap}
+  html[data-home="v2"] .idx-h .rest br{display:none}
+  html[data-home="v2"] .cd{display:flex;flex-direction:column;width:100%;max-width:none;margin-bottom:42px}
+  html[data-home="v2"] .cd .cv{aspect-ratio:4/5}
+  html[data-home="v2"] .cd .cn{order:1;margin-top:12px;font-size:34px;line-height:1.04}
+  html[data-home="v2"] .cd .cl{order:2;margin-top:3px;font-family:var(--text);text-transform:none;letter-spacing:0;font-size:13.5px;color:#5f5a53}
+
+  /* Contacto: foto de borde a borde, sello entre foto y papel (sin tapar el título), botones en píldora al final del texto */
+  html[data-home="v2"] .c1{display:flex;flex-direction:column;padding-bottom:96px}
+  html[data-home="v2"] .c1-frame{order:0;width:100%;margin-top:var(--nav-h)}
+  html[data-home="v2"] .c1-frame .slide[src*="Contacto-5.png"]{scale:1.32}
+  html[data-home="v2"] .c1 .seal{--sw:min(40vw,170px);order:1;position:relative;left:auto;top:auto;bottom:auto;transform:none;width:var(--sw);margin:calc(var(--sw)*-.2368) auto 0;z-index:4}
+  html[data-home="v2"] .c1 h1.c1-h{order:2;padding:16px 16px 0}
+  html[data-home="v2"] .c1-in{order:3;margin:24px 16px 0;gap:28px}
+  html[data-home="v2"] .c1 .pager{order:4}
+  html[data-home="v2"] .cbox{display:flex;flex-direction:column;gap:12px;border:0;font-size:17px}
+  html[data-home="v2"] .cr{display:block;min-height:0;border:0}
+  html[data-home="v2"] .cr+.cr{border:0}
+  html[data-home="v2"] .ck{display:none}
+  html[data-home="v2"] .cvl{display:flex;align-items:center;justify-content:center;height:58px;padding:0 16px;border:1.5px solid var(--ink);border-radius:99px;white-space:nowrap;overflow-wrap:normal;font-size:17px;transition:background .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out),transform .16s var(--ease-out)}
+  html[data-home="v2"] .cvl:active{background:var(--red);border-color:var(--red);color:var(--paper);transform:scale(.98)}
+}

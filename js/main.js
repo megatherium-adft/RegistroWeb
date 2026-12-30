@@ -69,7 +69,7 @@ function applyLang(){
     const v=d[el.dataset.i18n]; if(v==null) return;
     if(el.hasAttribute('data-spread')) splitSpread(el,v); else el.innerHTML=v;
   });
-  $$('#lang span,#hnLang span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
+  $$('#lang span,#hnLang span,#hpLang span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   { const hm=$('#hnMenu'); if(hm){ hm.setAttribute('aria-label',d.menu); $('#hpanel').setAttribute('aria-label',d.menu); $('#hpClose').setAttribute('aria-label',d.close+' '+d.menu.toLowerCase()); } }
   $('#lbClose').setAttribute('aria-label',d.lbclose);$('#lbPrev').setAttribute('aria-label',d.lbprev);$('#lbNext').setAttribute('aria-label',d.lbnext);
   $$('.ph-label').forEach(l=>l.textContent=d.ph);
@@ -838,7 +838,7 @@ document.fonts&&document.fonts.ready.then(()=>{ if(curAlbum) layoutGallery(); })
 
 
 /* ===================== HOME v2 (Mockup 3) · KILLSWITCH: <html data-home="v2"> ===================== */
-/* Con data-home="classic" este bloque no hace nada y el Home es el original. Solo escritorio (≥861px). */
+/* Con data-home="classic" este bloque no hace nada y el Home es el original. Escritorio y celular. */
 (function(){
   const root=document.documentElement;
   if(root.getAttribute('data-home')!=='v2') return;
@@ -879,12 +879,17 @@ hpanel.addEventListener('click',e=>{ if(e.target.closest('a')) panel(false); });
 
   /* ---- idioma (reusa el botón original) ---- */
   $('#hnLang').addEventListener('click',()=>$('#lang').click());
+  { const hl=$('#hpLang'); if(hl) hl.addEventListener('click',()=>$('#lang').click()); }
+
+  /* ---- celular: deslizar el panel hacia la derecha lo cierra ---- */
+  { let sx=0,sy=0,t0=0,on=false;
+    hpanel.addEventListener('touchstart',e=>{ if(e.touches.length!==1) return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; t0=Date.now(); on=true; },{passive:true});
+    hpanel.addEventListener('touchend',e=>{ if(!on) return; on=false; const t=e.changedTouches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy); if(dx>60&&dx>dy*1.6&&Date.now()-t0<700) panel(false); },{passive:true}); }
 
   /* ---- texto de la barra: blanco sobre foto / tinta sobre papel ---- */
   let tk=0;
   function tone(){
     tk=0;
-    if(!mq.matches) return;
     if(root.getAttribute('data-route')!=='home'){ hnav.classList.add('ink'); hnav.classList.toggle('scrolled',scrollY>4); return; }
     hnav.classList.remove('scrolled');
     const page=$('.page[data-page="home"]'); let ink=false;
